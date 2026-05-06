@@ -1,6 +1,7 @@
 
 import { useState, useRef, useCallback, useEffect } from 'react';
 import { io, Socket } from 'socket.io-client';
+import { API_BASE_URL } from '../config/api';
 
 // ── Types ────
 
@@ -126,7 +127,7 @@ export function useWebRTC(): UseWebRTCReturn {
         localStream.getTracks().forEach((track) => pc.addTrack(track, localStream));
 
         // 4. Connect to the signaling server.
-        const socket = io('http://localhost:5000/webrtc', {
+        const socket = io(`${API_BASE_URL}/webrtc`, {
           transports: ['websocket'],
         });
         socketRef.current = socket;

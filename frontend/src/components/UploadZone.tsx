@@ -2,6 +2,7 @@ import React, { useCallback, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Upload, FileText, CheckCircle, AlertCircle, X, Sparkles, Brain } from 'lucide-react';
 import axios from 'axios';
+import { apiUrl } from '../config/api';
 
 interface UploadResponse {
   sessionId: string;
@@ -48,7 +49,7 @@ const UploadZone: React.FC<UploadZoneProps> = ({ onSuccess }) => {
     const formData = new FormData();
     formData.append('resume', selectedFile);
     try {
-      const { data } = await axios.post<UploadResponse>('/api/resume/upload', formData, {
+      const { data } = await axios.post<UploadResponse>(apiUrl('/api/resume/upload'), formData, {
         headers: { 'Content-Type': 'multipart/form-data' },
         onUploadProgress: (e) => setProgress(e.total ? Math.round((e.loaded / e.total) * 100) : 50),
       });

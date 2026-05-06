@@ -1,5 +1,6 @@
 import { useState, useCallback } from 'react';
 import axios from 'axios';
+import { apiUrl } from '../config/api';
 
 export interface AgentResponse {
   answer: string;
@@ -56,7 +57,7 @@ export function useChat(sessionId: string | null): UseChatReturn {
       setIsLoading(true);
 
       try {
-        const { data } = await axios.post<AgentResponse>('/api/resume/chat', {
+        const { data } = await axios.post<AgentResponse>(apiUrl('/api/resume/chat'), {
           sessionId,
           message: text.trim(),
         });
