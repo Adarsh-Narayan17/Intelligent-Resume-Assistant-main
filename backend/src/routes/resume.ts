@@ -8,7 +8,6 @@ import { Session } from '../models/Session';
 
 export const resumeRouter = Router();
 
-// ── POST /api/resume/upload ────
 
 resumeRouter.post(
   '/upload',
@@ -22,7 +21,6 @@ resumeRouter.post(
 
       const { path: filePath, mimetype } = req.file;
 
-      // Parse the file: extract raw text and structured data via LLM.
       console.log(`📄 Parsing resume: ${req.file.originalname}`);
       const { raw, structured } = await parseResume(filePath, mimetype);
 
@@ -31,7 +29,6 @@ resumeRouter.post(
         return;
       }
 
-      // Create a new session document in MongoDB.
       const sessionId = uuidv4();
       const session = new Session({
         sessionId,
@@ -57,8 +54,6 @@ resumeRouter.post(
   }
 );
 
-// ── POST /api/resume/chat ──
-
 resumeRouter.post('/chat', async (req: Request, res: Response) => {
   try {
     const { sessionId, message } = req.body as {
@@ -78,7 +73,6 @@ resumeRouter.post('/chat', async (req: Request, res: Response) => {
 
     console.log(`💬 Chat [${sessionId}]: "${message}"`);
 
-    // Run the agentic loop — this handles tool calling + structured output.
     const agentResponse = await runAgentTurn(sessionId, message);
 
     res.status(200).json(agentResponse);
