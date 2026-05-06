@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+dist/
+build/
+
+# Environment variables — NEVER commit real keys
+.env*
+
+# Uploads directory (temp files)
+backend/uploads/
+
+# TypeScript build artifacts
+*.js.map
+*.d.ts.map
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
